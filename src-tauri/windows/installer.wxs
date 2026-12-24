@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OpenWrite — WiX-bron voor de MSI (installatie per gebruiker, x64).
+
+  Deze MSI is op Linux gemaakt met wixl (msitools) en niet met de WiX Toolset op Windows.
+  Bouwen vanaf de projectmap:
+
+    wixl -a x64 -o release/windows/OpenWrite_1.0.0_x64_en-US.msi src-tauri/windows/installer.wxs
+
+  De MSI plaatst openwrite.exe in %LOCALAPPDATA%\OpenWrite en maakt snelkoppelingen in het
+  startmenu en op het bureaublad. Verwijderen gaat via Instellingen → Apps.
+  De WebView2 Runtime wordt niet meegeleverd of gecontroleerd; gebruik daarvoor de NSIS-installer
+  of installeer de runtime afzonderlijk.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product
+    Id="*"
+    Name="OpenWrite"
+    Language="1033"
+    Codepage="1252"
+    Version="1.0.0"
+    Manufacturer="OpenWrite"
+    UpgradeCode="d57c02ea-cb3e-4882-9a3c-355483b1dda0">
+    <Package
+      Id="*"
+      Keywords="Installer,OpenWrite,Tekstverwerker"
+      Description="OpenWrite 1.0.0 — lokale tekstverwerker"
+      Manufacturer="OpenWrite"
+      InstallerVersion="500"
+      Compressed="yes"
+      InstallScope="perUser" />
+    <Media Id="1" Cabinet="OpenWrite.cab" EmbedCab="yes" />
+
+    <Icon Id="OpenWriteIcon" SourceFile="src-tauri/icons/icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="OpenWriteIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://openwrite-e8343z-preview.freebuff.site/" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLDIR" Name="OpenWrite">
+          <Component Id="OpenWriteExe" Guid="95a1cd01-7cdd-4beb-a906-e456ad102736">
+            <File Id="OpenWriteExecutable" Name="openwrite.exe" Source="release/windows/openwrite.exe" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="OpenWriteMenuFolder" Name="OpenWrite">
+          <Component Id="StartMenuShortcut" Guid="da1b3aca-d6c8-4d30-a870-657b53d0f551">
+            <Shortcut
+              Id="StartMenuShortcut"
+              Directory="OpenWriteMenuFolder"
+              Name="OpenWrite"
+              Description="OpenWrite — lokale tekstverwerker"
+              WorkingDirectory="INSTALLDIR"
+              Target="[INSTALLDIR]openwrite.exe"
+              Icon="OpenWriteIcon" />
+            <RemoveFolder Id="RemoveOpenWriteMenuFolder" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\OpenWrite" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="DesktopFolder">
+        <Component Id="DesktopShortcut" Guid="3710664d-525d-4641-af7f-5777fe09e035">
+          <Shortcut
+            Id="DesktopShortcut"
+            Directory="DesktopFolder"
+            Name="OpenWrite"
+            Description="OpenWrite — lokale tekstverwerker"
+            WorkingDirectory="INSTALLDIR"
+            Target="[INSTALLDIR]openwrite.exe"
+            Icon="OpenWriteIcon" />
+          <RegistryValue Root="HKCU" Key="Software\OpenWrite" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+
+    <Feature Id="MainFeature" Title="OpenWrite" Description="OpenWrite-tekstverwerker" Level="1">
+      <ComponentRef Id="OpenWriteExe" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+  </Product>
+</Wix>

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "OpenWrite",
+  "version": "1.0.0",
+  "identifier": "nl.openwrite.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "OpenWrite",
+        "width": 1380,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 620,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; img-src 'self' data: blob: asset: http://asset.localhost https://asset.localhost; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost http://localhost:3000 ws://localhost:3000 ws://127.0.0.1:3000 https:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "Lokale, cross-platform tekstverwerker met DOCX-ondersteuning",
+    "longDescription": "OpenWrite is een professionele tekstverwerker die volledig lokaal werkt. Met echte A4-paginering, een volledig lint, DOCX-import en -export via Office Open XML, PDF, RTF, offline spelling, sjablonen en optionele AI via je eigen provider.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["wrdpro"],
+        "name": "OpenWrite-document",
+        "description": "OpenWrite-document",
+        "role": "Editor",
+        "mimeType": "application/x-openwrite"
+      },
+      {
+        "ext": ["docx"],
+        "name": "Word-document",
+        "description": "Microsoft Word-document (Office Open XML)",
+        "role": "Editor",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}
